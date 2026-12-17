@@ -1,0 +1,89 @@
+/* Contact page only. Load after common.css.
+   Add class="contact-form" to your <form>. */
+
+.contact-form {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 900px;
+  margin: 48px auto;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-top: 6px solid var(--brass);
+  border-radius: 6px;
+}
+
+.contact-form h2 {
+  margin: 0;
+  font: 700 1.8rem/1.2 Literata, Georgia, serif;
+}
+
+.contact-form label {
+  display: block;
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+.contact-form input:not([type="checkbox"], [type="radio"], [type="submit"]),
+.contact-form select,
+.contact-form textarea {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  padding: 11px 14px;
+  font: inherit;
+  font-weight: 400;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--muted);
+  border-radius: 4px;
+}
+
+.contact-form textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.contact-form :is(input, select, textarea):user-invalid {
+  border-color: #c0503c;
+}
+
+.contact-form button,
+.contact-form input[type="submit"] {
+  align-self: flex-start;
+  margin-top: 16px;
+  padding: 12px 28px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--on-green);
+  background: var(--green);
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.contact-form button:hover,
+.contact-form input[type="submit"]:hover {
+  filter: brightness(1.2);
+}
+
+.contact-form :is(input, select, textarea, button):focus-visible {
+  outline: 3px solid var(--brass);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .contact-form {
+    margin: 24px 0;
+    padding: 22px;
+  }
+
+  .contact-form button,
+  .contact-form input[type="submit"] {
+    align-self: stretch;
+  }
+}

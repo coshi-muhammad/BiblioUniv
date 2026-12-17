@@ -1,94 +1,4 @@
-:root {
-  color-scheme: light;
-  --bg: #f3f6f3;
-  --surface: #ffffff;
-  --ink: #17241f;
-  --muted: #52635c;
-  --green: #164a3a;
-  --on-green: #ffffff;
-  --brass: #c79a3b;
-  --line: #d5ded8;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --bg: #101815;
-    --surface: #18231f;
-    --ink: #e8efeb;
-    --muted: #a5b6ae;
-    --green: #1d5a47;
-    --line: #2e3e37;
-  }
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background: var(--bg);
-  color: var(--ink);
-  font: 1.05rem/1.6 "Source Sans 3", system-ui, sans-serif;
-}
-
-h1,
-h2 {
-  font-family: Literata, Georgia, serif;
-  line-height: 1.2;
-}
-
-.wrap {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
-
-header,
-footer {
-  background: var(--green);
-  color: var(--on-green);
-}
-
-header .wrap {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 12px;
-  padding-top: 18px;
-  padding-bottom: 18px;
-}
-
-.brand {
-  font: 700 1.25rem Literata, Georgia, serif;
-}
-
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
-}
-
-nav a {
-  color: inherit;
-  text-decoration: none;
-}
-
-nav a:hover {
-  text-decoration: underline;
-}
-
-a:focus-visible {
-  outline: 3px solid var(--brass);
-  outline-offset: 3px;
-}
-
+/* Home page only. Load after common.css. */
 .top {
   display: grid;
   grid-template-columns: 1.6fr 1fr;
@@ -98,17 +8,13 @@ a:focus-visible {
   align-items: start;
 }
 
-h1 {
-  font-size: clamp(2rem, 4.5vw, 3.1rem);
-  margin-bottom: 18px;
-}
-
 .intro p {
   color: var(--muted);
   margin-bottom: 14px;
   max-width: 60ch;
 }
 
+/* Opening hours */
 .hours {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -122,23 +28,23 @@ h1 {
   margin-bottom: 10px;
 }
 
-table {
+.hours table {
   width: 100%;
   border-collapse: collapse;
 }
 
-th,
-td {
+.hours th,
+.hours td {
   padding: 11px 0;
   border-bottom: 1px solid var(--line);
   text-align: left;
 }
 
-th {
+.hours th {
   font-weight: 400;
 }
 
-td {
+.hours td {
   text-align: right;
   font-weight: 600;
 }
@@ -149,6 +55,7 @@ td {
   margin-top: 12px;
 }
 
+/* Recently added books */
 .new {
   padding-bottom: 64px;
 }
@@ -188,11 +95,6 @@ td {
   font-size: .92rem;
 }
 
-footer .wrap {
-  padding-top: 24px;
-  padding-bottom: 24px;
-}
-
 @media (max-width: 900px) {
   .top {
     grid-template-columns: 1fr;
@@ -207,11 +109,5 @@ footer .wrap {
 @media (max-width: 520px) {
   .books {
     grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
   }
 }
