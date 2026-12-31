@@ -5,10 +5,14 @@ function pageStart(string $title): void
   echo "<!DOCTYPE html><html lang='en'><head><meta charset='UTF-8'>
   <meta name='viewport' content='width=device-width, initial-scale=1'>
   <link rel='stylesheet' href='assets/styles/base.css'>
+  <link rel='stylesheet' href='assets/styles/contact.css'>
   <link rel='stylesheet' href='assets/styles/panel.css'>
   <title>University Library | $title</title></head><body>";
   require __DIR__ . "/header.php";
-  echo "<main class='wrap panel'><h1>$title</h1><p id='message' role='status'></p>";
+  echo "<main class='wrap panel'>";
+  if (($_SESSION["role"] ?? "") === "Admin")
+    echo "<nav><a href='admin.php'>Loan desk</a><a href='admin_books.php'>Books</a><a href='admin_categories.php'>Categories</a></nav>";
+  echo "<h1>$title</h1><p id='message' role='status'></p>";
 }
 function pageEnd(): void
 {
@@ -27,7 +31,7 @@ function table(array $headers, array $rows): void
   foreach ($rows as [$class, $cells]) echo "<tr class='$class'><td>" . implode("</td><td>", $cells) . "</td></tr>";
   echo "</table></div>";
 }
-function button(string $action, int $id, string $label, string $question): string
+function button(string $action, int $id, string $label, string $question, string $url = "ajax/loans.php"): string
 {
-  return "<button class='btn' data-action='$action' data-id='$id' data-confirm='$question'>$label</button>";
+  return "<button class='btn' data-url='$url' data-action='$action' data-id='$id' data-confirm='$question'>$label</button>";
 }

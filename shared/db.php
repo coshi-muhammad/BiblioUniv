@@ -1,6 +1,6 @@
 <?php
 $pdo = new PDO('mysql:host=localhost;dbname=BiblioUniv;charset=utf8mb4', 'root', '11 1A 54 02');
-
+$pdo->exec("UPDATE Loans SET status = 'Overdue' WHERE status = 'Ongoing' AND due_date < CURDATE()");
 function queryMulti(string $query_string, mixed $paramaters): array
 {
   global $pdo;

@@ -15,3 +15,8 @@
 @media (max-width: 640px) {
   .stats { grid-template-columns: 1fr; }
 }
+
+a.btn {
+  display: inline-block;
+  text-decoration: none;
+}
