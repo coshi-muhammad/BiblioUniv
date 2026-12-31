@@ -1,0 +1,17 @@
+/* Student and admin pages, and action buttons. Load after base.css. */
+.panel { padding-top: 40px; padding-bottom: 56px; }
+.panel h2 { margin: 32px 0 12px; }
+.stats { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 12px; }
+.stats li { padding: 16px; background: var(--surface); border: 1px solid var(--line); border-top: 6px solid var(--brass); border-radius: 6px; }
+.stats strong { display: block; font-size: 2rem; }
+.scroll { overflow-x: auto; }
+.list { width: 100%; border-collapse: collapse; background: var(--surface); }
+.list th,
+.list td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); }
+.list .late { color: #c0503c; font-weight: 600; }
+.btn { margin: 2px 6px 2px 0; padding: 8px 16px; font: inherit; font-weight: 600; color: var(--on-green); background: var(--green); border: 0; border-radius: 4px; cursor: pointer; }
+.btn:disabled { opacity: .5; cursor: default; }
+
+@media (max-width: 640px) {
+  .stats { grid-template-columns: 1fr; }
+}

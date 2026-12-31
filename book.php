@@ -15,6 +15,7 @@ $back = is_string($_GET["back"] ?? null) ? $_GET["back"] : "";
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="assets/styles/base.css">
   <link rel="stylesheet" href="assets/styles/catalogue.css">
+  <link rel="stylesheet" href="assets/styles/panel.css">
   <title>University Library | <?= e($book ? $book["title"] : "Book not found") ?></title>
 </head>
 
@@ -52,12 +53,19 @@ $back = is_string($_GET["back"] ?? null) ? $_GET["back"] : "";
           </dl>
           <h2>Summary</h2>
           <p><?= e($book["summary"]) ?></p>
-          <!-- reserve button goes here -->
+          <?php if (($_SESSION["role"] ?? "") === "Student" && $book["available_count"] > 0): ?>
+            <button class="btn" data-action="reserve" data-id="<?= (int) $book["id"] ?>" data-confirm="Reserve this book?">Reserve this book</button>
+          <?php elseif (!isset($_SESSION["role"])): ?>
+            <p><a class="back" href="login.php">Log in</a> to reserve this book.</p>
+          <?php endif; ?>
+          <p id="message" role="status"></p>
         </div>
       </article>
     <?php endif; ?>
   </main>
   <?php require "shared/footer.php"; ?>
+  <script src="assets/scripts/jquery.js"></script>
+  <script src="assets/scripts/actions.js"></script>
 </body>
 
 </html>
