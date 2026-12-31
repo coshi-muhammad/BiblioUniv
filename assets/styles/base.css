@@ -12,16 +12,14 @@
   --line: #d5ded8;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --bg: #101815;
-    --surface: #18231f;
-    --ink: #e8efeb;
-    --muted: #a5b6ae;
-    --green: #1d5a47;
-    --line: #2e3e37;
-  }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #101815;
+  --surface: #18231f;
+  --ink: #e8efeb;
+  --muted: #a5b6ae;
+  --green: #1d5a47;
+  --line: #2e3e37;
 }
 
 * {
@@ -115,4 +113,23 @@ footer .wrap {
   html {
     scroll-behavior: auto;
   }
+}
+
+.error {
+  color: #c0503c;
+}
+
+.success {
+  color: #2e8b62;
+}
+
+.theme-toggle {
+  padding: 0 10px;
+  font: inherit;
+  font-size: .9rem;
+  color: inherit;
+  background: none;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  cursor: pointer;
 }

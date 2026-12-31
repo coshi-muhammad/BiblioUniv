@@ -10,8 +10,13 @@ function pageStart(string $title): void
   <title>University Library | $title</title></head><body>";
   require __DIR__ . "/header.php";
   echo "<main class='wrap panel'>";
-  if (($_SESSION["role"] ?? "") === "Admin")
-    echo "<nav><a href='admin.php'>Loan desk</a><a href='admin_books.php'>Books</a><a href='admin_categories.php'>Categories</a></nav>";
+  $links = ($_SESSION["role"] ?? "") === "Admin"
+    ? ["admin" => "Dashboard", "admin_books" => "Books", "admin_categories" => "Categories",
+       "admin_students" => "Students", "admin_messages" => "Messages"]
+    : ["dashboard" => "Dashboard", "profile" => "My profile"];
+  echo "<nav>";
+  foreach ($links as $page => $label) echo "<a href='$page.php'>$label</a>";
+  echo "</nav>";
   echo "<h1>$title</h1><p id='message' role='status'></p>";
 }
 function pageEnd(): void

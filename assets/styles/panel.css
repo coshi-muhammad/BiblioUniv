@@ -20,3 +20,9 @@ a.btn {
   display: inline-block;
   text-decoration: none;
 }
+
+.chart { height: 300px; }
+.search { display: flex; gap: 8px; margin: 12px 0; }
+.search input { flex: 1; min-width: 0; padding: 8px 12px; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--muted); border-radius: 4px; }
+.list .unread { font-weight: 700; }
+.list a:not(.btn) { color: inherit; }

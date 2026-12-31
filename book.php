@@ -61,11 +61,13 @@ $back = is_string($_GET["back"] ?? null) ? $_GET["back"] : "";
           <p id="message" role="status"></p>
         </div>
       </article>
+      <?php require "shared/reviews.php"; ?>
     <?php endif; ?>
   </main>
   <?php require "shared/footer.php"; ?>
   <script src="assets/scripts/jquery.js"></script>
   <script src="assets/scripts/actions.js"></script>
+  <script src="assets/scripts/reviews.js"></script>
 </body>
 
 </html>

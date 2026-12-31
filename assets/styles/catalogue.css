@@ -69,3 +69,16 @@
   .book-detail > img,
   .book-detail > .no-cover { max-width: 220px; }
 }
+
+.reviews { margin-top: 40px; max-width: 700px; }
+.reviews fieldset { border: 0; margin: 12px 0; }
+.stars { display: flex; flex-direction: row-reverse; justify-content: flex-end; }
+.stars input { position: absolute; opacity: 0; }
+.stars label { font-size: 2rem; color: var(--muted); opacity: .4; cursor: pointer; }
+.stars input:checked ~ label,
+.stars label:hover,
+.stars label:hover ~ label { color: var(--brass); opacity: 1; }
+.stars input:focus-visible + label { outline: 3px solid var(--brass); }
+.reviews textarea { display: block; width: 100%; min-height: 90px; margin: 4px 0 8px; padding: 10px; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--muted); border-radius: 4px; }
+.review { padding: 14px 0; border-top: 1px solid var(--line); }
+.rating { color: var(--brass); margin: 0 8px; }

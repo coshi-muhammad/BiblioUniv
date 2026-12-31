@@ -13,6 +13,8 @@ if (isset($_SESSION["role"])) {
     <div class="brand">University Library</div>
     <nav>
       <?php foreach ($links as $url => $label) echo "<a href='$url'>$label</a>"; ?>
+      <button type="button" class="theme-toggle" id="theme-toggle">Dark mode</button>
     </nav>
   </div>
 </header>
+<script src="assets/scripts/theme.js"></script>

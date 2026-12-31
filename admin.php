@@ -21,7 +21,36 @@ $loanRow = fn($l) => [
   [e($l["student"]), e($l["title"]), $l["due_date"], button("return", $l["id"], "Record return", "Record this return?")]
 ];
 
-pageStart("Loan desk");
+$totals = queryOne("SELECT (SELECT COUNT(*) FROM Books) AS books,
+  (SELECT COUNT(*) FROM Users WHERE role = 'Student') AS students", []);
+$byCategory = queryMulti(
+  "SELECT c.name, COUNT(l.id) AS n FROM Catigories c LEFT JOIN Books b ON b.category_id = c.id
+   LEFT JOIN Loans l ON l.book_id = b.id GROUP BY c.id, c.name ORDER BY c.name",
+  []
+);
+
+pageStart("Dashboard");
+$stats = [
+  "Books" => $totals["books"],
+  "Students" => $totals["students"],
+  "Current loans" => count($loans),
+  "Overdue loans" => count(array_filter($loans, fn($l) => $l["late"])),
+  "Pending reservations" => count($pending)
+];
+echo "<ul class='stats'>";
+foreach ($stats as $label => $n) echo "<li><strong>$n</strong>$label</li>";
+echo "</ul>";
+
+echo "<h2>Loans by category</h2>";
+$data = json_encode([
+  "labels" => array_column($byCategory, "name"),
+  "values" => array_column($byCategory, "n")
+]);
+echo "<div class='chart'><canvas id='loans-chart' data-chart='" . e($data) . "'></canvas></div>";
+echo "<script src='assets/scripts/chart.js'></script><script src='assets/scripts/jquery.js'></script>
+<script src='assets/scripts/dashboard.js'></script>";
+
+
 echo "<h2>Pending reservations</h2>";
 table(["Student", "Book", "Date", "Copies", ""], array_map(fn($r) =>
 ["", [
